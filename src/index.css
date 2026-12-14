@@ -69,3 +69,46 @@ kbd {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.live {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--acc);
+  box-shadow: 0 0 0 0 var(--acc-soft);
+  animation: live 2.4s ease-out infinite;
+}
+@keyframes live {
+  0% { box-shadow: 0 0 0 0 rgba(111, 207, 151, 0.45); }
+  70%, 100% { box-shadow: 0 0 0 8px rgba(111, 207, 151, 0); }
+}
+
+.section[data-path]::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background:
+    radial-gradient(closest-side, rgba(111, 207, 151, 0.95), rgba(111, 207, 151, 0)) -140px 50% / 140px 3px no-repeat,
+    linear-gradient(90deg, transparent, var(--line-2) 10%, var(--line-2) 90%, transparent) center / 100% 1px no-repeat;
+}
+.section[data-path].seen::before { animation: packet 1.8s cubic-bezier(0.5, 0, 0.3, 1) 0.15s both; }
+@keyframes packet {
+  from { background-position: -140px 50%, center; }
+  to { background-position: calc(100% + 140px) 50%, center; }
+}
+.section[data-path]::after {
+  content: attr(data-path);
+  position: absolute;
+  top: 0;
+  left: max(calc(var(--gutter) - 10px), calc((100% - 1120px) / 2 - 10px));
+  transform: translateY(-50%);
+  padding: 0 10px;
+  background: var(--bg);
+  font: 12px/1 var(--mono);
+  color: var(--faint);
+  transition: color 0.6s;
+}
+.section[data-path].seen::after { color: var(--dim); }

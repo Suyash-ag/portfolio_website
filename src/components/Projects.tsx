@@ -43,7 +43,7 @@ function Card({ p }: { p: Project }) {
 
 export default function Projects() {
   return (
-    <section id="work" className="section">
+    <section id="work" className="section" data-path="~/work">
       <div className="container">
         <h2>Things I've built</h2>
         <div className="grid">

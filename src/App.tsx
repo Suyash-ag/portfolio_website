@@ -9,8 +9,10 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import CommandPalette from './components/CommandPalette';
 import Toast from './components/Toast';
+import ScrollRail from './components/ScrollRail';
 import { useSectionKeys } from './hooks/useSectionKeys';
 import { useSecretPhrase } from './hooks/useSecretPhrase';
+import { useSeen } from './hooks/useSeen';
 
 export default function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -23,11 +25,13 @@ export default function App() {
 
   useSectionKeys(!paletteOpen, () => setPaletteOpen(true));
   useSecretPhrase('sudo hire suyash', hire);
+  useSeen('.section[data-path]');
 
   return (
     <>
       <Background />
       <Header onOpenPalette={() => setPaletteOpen(true)} />
+      <ScrollRail />
       <main>
         <Hero />
         <Projects />

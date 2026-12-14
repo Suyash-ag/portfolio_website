@@ -26,12 +26,14 @@ export type Project = {
 
 export const profile = {
   name: 'Suyash Agarwal',
-  role: 'Backend engineer',
+  role: 'Backend Engineer',
   location: 'India',
-  summary:
-    'I build distributed gRPC services, search, and AI features across Go, TypeScript and React, and ship them on Docker and Kubernetes. Right now I work on global search at MindTickle.',
-  now: 'Building global search at MindTickle',
-  resume: 'https://drive.google.com/file/d/1EdxrWjqmdh8yX33GVS3PeE4AP_r0YuCW/view?usp=drive_link',
+  greeting: "Hey there, I'm",
+  summary: [
+    'I build the parts of software you never see but always feel: fast search, services that talk to each other reliably, and the odd AI feature. Mostly in Go and TypeScript.',
+    "When I'm not chasing a bug through logs, I'm probably on a football pitch. Glad you stopped by, have a look around.",
+  ],
+  resume: 'https://drive.google.com/file/d/1dV6p8YM20zlI8AO7aM4jW4Fsn3Is3Tka/view?usp=sharing',
 };
 
 export const contact = {
@@ -80,6 +82,11 @@ export const history: GraphRow[] = [
       'Built an admin API that creates affiliate users and issues referral links in one authenticated call, replacing a manual multi-step signup.',
     ],
   },
+  'merge',
+  { lane: 1, ref: 'college-projects', title: 'Traffic tracking', org: 'Drone-footage detection and tracking', when: 'B.Tech', anchor: 'traffic' },
+  { lane: 1, title: 'ChatMe', org: 'Horizontally scaled real-time chat', when: 'B.Tech', anchor: 'chatme' },
+  { lane: 1, title: 'DocuGenie', org: 'Chat with your PDFs', when: 'B.Tech', anchor: 'docugenie' },
+  'fork',
   {
     lane: 0,
     ref: 'initial commit',
@@ -144,12 +151,16 @@ export const projects: Project[] = [
 ];
 
 export const skills: [string, string[]][] = [
-  ['Languages', ['Go', 'TypeScript', 'JavaScript', 'C++']],
-  ['Backend', ['gRPC', 'Protobuf', 'Node.js', 'Express', 'Microservices']],
-  ['Data & search', ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'OpenSearch']],
-  ['Infra', ['Docker', 'Kubernetes', 'GitHub Actions', 'NGINX']],
+  ['Languages', ['Go', 'TypeScript', 'JavaScript', 'C++', 'Python', 'SQL']],
+  ['Backend', ['gRPC', 'Protobuf', 'Node.js', 'Express', 'REST', 'Server-Sent Events', 'WebSockets', 'Microservices']],
+  ['Data & search', ['PostgreSQL', 'pgvector', 'MySQL', 'MongoDB', 'Mongoose', 'Prisma', 'Redis', 'OpenSearch']],
+  ['Queues & messaging', ['BullMQ', 'Redis pub/sub', 'Kafka']],
+  ['AI & LLM', ['LLM APIs (Gemini)', 'Embeddings & vector search', 'Rerankers', 'Prompt evals']],
+  ['Infra', ['Docker', 'Docker Compose', 'Kubernetes', 'GitHub Actions', 'CI/CD', 'NGINX']],
   ['Observability', ['Datadog', 'Grafana']],
-  ['Frontend', ['React', 'TailwindCSS']],
+  ['Frontend', ['React', 'Vite', 'TanStack Query', 'Zustand', 'TailwindCSS', 'HTML']],
+  ['Tools', ['Git', 'Postman', 'JWT', 'Firebase', 'Cloudinary']],
+  ['Core CS', ['Data structures & algorithms', 'Operating systems', 'DBMS', 'Computer networks', 'OOP']],
 ];
 
 export const achievements = [

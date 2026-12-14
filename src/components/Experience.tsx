@@ -81,13 +81,13 @@ function Row({ c, i }: { c: Commit; i: number }) {
 
 export default function Experience() {
   return (
-    <section id="experience" className="section">
+    <section id="experience" className="section" data-path="~/experience">
       <div className="container">
         <h2>Experience</h2>
         <p className="mono dim g-cmd">$ git log --graph --oneline</p>
         <ol className="graph">
           {history.map((r: GraphRow, i) =>
-            typeof r === 'string' ? <Link key={r} kind={r} /> : <Row key={r.title} c={r} i={i} />,
+            typeof r === 'string' ? <Link key={`${r}-${i}`} kind={r} /> : <Row key={r.title} c={r} i={i} />,
           )}
         </ol>
       </div>

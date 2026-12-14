@@ -3,7 +3,7 @@ import './Skills.css';
 
 export default function Skills() {
   return (
-    <section id="skills" className="section">
+    <section id="skills" className="section" data-path="~/skills">
       <div className="container">
         <h2>Tools I reach for</h2>
         <dl className="sk">
