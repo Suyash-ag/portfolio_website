@@ -1,0 +1,25 @@
+.sk { margin: 0; border-top: 1px solid var(--line); }
+.sk-row {
+  display: grid;
+  grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.sk dt, .sk dd { margin: 0; }
+.sk dd { font-size: 17px; }
+
+.also {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 32px;
+  margin-top: clamp(48px, 6vw, 72px);
+}
+.also h3 { margin: 0 0 12px; font-weight: 500; font-size: 19px; letter-spacing: -0.01em; }
+.also ul { margin: 0; padding-left: 18px; color: var(--dim); }
+.also li + li { margin-top: 8px; }
+.also li::marker { color: var(--faint); }
+
+@media (max-width: 560px) {
+  .sk-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}

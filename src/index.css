@@ -1,1 +1,71 @@
-/* This file is intentionally empty as we use globals.css */
+:root {
+  --bg: #131416;
+  --surface: #18191c;
+  --line: #25272b;
+  --line-2: #34373c;
+  --ink: #e9e7e2;
+  --dim: #8d9198;
+  --faint: #5d6167;
+  --acc: #6fcf97;
+  --acc-soft: rgba(111, 207, 151, 0.12);
+  --sans: 'Geist', system-ui, -apple-system, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --gutter: max(5vw, 20px);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+::selection { background: var(--acc); color: var(--bg); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 3px; }
+button { font: inherit; color: inherit; }
+
+.mono { font-family: var(--mono); font-size: 13px; letter-spacing: 0; }
+.dim { color: var(--dim); }
+
+.section {
+  position: relative;
+  z-index: 1;
+  padding: clamp(72px, 10vw, 128px) var(--gutter);
+}
+.container { max-width: 1120px; margin: 0 auto; }
+
+.section h2 {
+  font-weight: 500;
+  font-size: clamp(32px, 4.4vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  margin: 0 0 clamp(28px, 4vw, 48px);
+}
+
+.textlink {
+  text-decoration: none;
+  border-bottom: 1px solid var(--acc);
+  padding-bottom: 2px;
+  transition: color 0.15s;
+}
+.textlink:hover { color: var(--acc); }
+
+kbd {
+  font-family: var(--mono);
+  font-size: 12px;
+  border: 1px solid var(--line-2);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 0 5px;
+  color: var(--dim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

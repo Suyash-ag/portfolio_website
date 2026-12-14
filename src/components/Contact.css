@@ -1,0 +1,22 @@
+.ct-lede { margin: -16px 0 32px; max-width: 52ch; font-size: 17px; }
+.ct-mail { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.ct-addr {
+  font-size: clamp(22px, 3.6vw, 40px);
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.15s;
+}
+.ct-addr:hover { color: var(--acc); }
+.ct-copy {
+  min-height: 36px;
+  padding: 0 12px;
+  background: none;
+  border: 1px solid var(--line-2);
+  border-radius: 6px;
+  color: var(--dim);
+  cursor: pointer;
+}
+.ct-copy:hover { color: var(--ink); border-color: var(--dim); }
+.ct-links { display: flex; flex-wrap: wrap; gap: 8px 28px; list-style: none; margin: 28px 0 0; padding: 0; font-size: 17px; }
+.ct-links a { display: inline-block; padding: 8px 0 2px; }

@@ -1,0 +1,61 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+.card {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 2.4vw, 28px);
+  background: rgba(24, 25, 28, 0.82);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition: border-color 0.2s;
+}
+.card-featured { grid-column: span 3; }
+.card:hover, .card:focus-within { border-color: var(--line-2); }
+.card:target { border-color: var(--acc); }
+
+.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.card h3 { margin: 0; font-weight: 500; font-size: 22px; letter-spacing: -0.02em; }
+.card-featured h3 { font-size: 26px; }
+.card-repo { color: var(--dim); text-decoration: none; padding: 6px 0; white-space: nowrap; }
+.card-repo:hover { color: var(--acc); }
+.card-sum { margin: 10px 0 0; color: var(--ink); }
+.card-pts { margin: 14px 0 0; padding-left: 18px; color: var(--dim); font-size: 15px; }
+.card-pts li + li { margin-top: 6px; }
+.card-pts li::marker { color: var(--faint); }
+
+.card-foot {
+  position: relative;
+  margin-top: auto;
+  padding-top: 20px;
+  min-height: 92px;
+  display: grid;
+  align-items: end;
+}
+.card-foot > * { grid-area: 1 / 1; transition: opacity 0.25s, transform 0.25s; }
+
+.card-stack { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; color: var(--dim); }
+.card-stack li { border: 1px solid var(--line-2); border-radius: 4px; padding: 1px 7px; }
+
+.arch { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--mono); font-size: 12px; }
+.arch-node { border: 1px solid rgba(111, 207, 151, 0.45); color: var(--ink); background: var(--acc-soft); border-radius: 4px; padding: 2px 7px; }
+.arch-edge { color: var(--acc); }
+
+@media (hover: hover) {
+  .arch { opacity: 0; transform: translateY(4px); pointer-events: none; }
+  .card:hover .arch, .card:focus-within .arch { opacity: 1; transform: none; }
+  .card:hover .card-stack, .card:focus-within .card-stack { opacity: 0; transform: translateY(-4px); }
+}
+@media (hover: none) {
+  .card-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-height: 0; }
+}
+
+@media (max-width: 900px) {
+  .card, .card-featured { grid-column: span 3; }
+}
+@media (max-width: 620px) {
+  .card, .card-featured { grid-column: 1 / -1; }
+}

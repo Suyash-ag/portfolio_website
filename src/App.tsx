@@ -1,29 +1,43 @@
-import React from 'react';
-import Header from './components/Layout/Header';
-import Footer from './components/Layout/Footer';
-import Hero from './components/Sections/Hero';
-import About from './components/Sections/About';
-import Experience from './components/Sections/Experience';
-import Projects from './components/Sections/Projects';
-import Skills from './components/Sections/Skills';
-import Contact from './components/Sections/Contact';
-import './styles/globals.css';
+import { useState } from 'react';
+import Background from './components/Background';
+import Header from './components/Header';
+import Hero from './components/Hero';
+import Projects from './components/Projects';
+import Experience from './components/Experience';
+import Skills from './components/Skills';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
+import CommandPalette from './components/CommandPalette';
+import Toast from './components/Toast';
+import { useSectionKeys } from './hooks/useSectionKeys';
+import { useSecretPhrase } from './hooks/useSecretPhrase';
 
-const App: React.FC = () => {
+export default function App() {
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [toast, setToast] = useState('');
+
+  const hire = () => {
+    document.getElementById('contact')?.scrollIntoView();
+    setToast('sudo: permission granted. Say hello below.');
+  };
+
+  useSectionKeys(!paletteOpen, () => setPaletteOpen(true));
+  useSecretPhrase('sudo hire suyash', hire);
+
   return (
-    <div className="App">
-      <Header />
+    <>
+      <Background />
+      <Header onOpenPalette={() => setPaletteOpen(true)} />
       <main>
         <Hero />
-        <About />
-        <Experience />
         <Projects />
+        <Experience />
         <Skills />
         <Contact />
       </main>
       <Footer />
-    </div>
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onHire={hire} onToast={setToast} />
+      <Toast message={toast} onDone={() => setToast('')} />
+    </>
   );
-};
-
-export default App;
+}
