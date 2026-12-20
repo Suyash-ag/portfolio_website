@@ -18,7 +18,7 @@ function Arch({ flow }: { flow: string }) {
 
 function Card({ p }: { p: Project }) {
   return (
-    <article id={p.id} className={`card${p.featured ? ' card-featured' : ''}`} tabIndex={-1}>
+    <article id={p.id} className={`card${p.featured ? ' card-featured' : ''}${p.wide ? ' card-wide' : ''}`} tabIndex={-1}>
       <div className="card-head">
         <h3>{p.name}</h3>
         <a href={p.repo} className="card-repo mono" target="_blank" rel="noreferrer" aria-label={`${p.name} source on GitHub`}>

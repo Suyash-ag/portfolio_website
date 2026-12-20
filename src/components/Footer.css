@@ -6,7 +6,7 @@
   padding: 24px var(--gutter) 28px;
   font-size: 14px;
 }
-.ft-row { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
+.ft-row { max-width: var(--maxw); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
 .ft-sub { margin-top: 14px; color: var(--faint); justify-content: space-between; }
 .ft-status { display: inline-flex; align-items: center; gap: 10px; }
 .ft-ok {

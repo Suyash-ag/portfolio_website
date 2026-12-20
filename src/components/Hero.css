@@ -1,3 +1,4 @@
+.hero .container { width: 100%; }
 .hero {
   min-height: calc(100svh - 64px);
   display: grid;

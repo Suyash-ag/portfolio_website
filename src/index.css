@@ -11,6 +11,7 @@
   --sans: 'Geist', system-ui, -apple-system, sans-serif;
   --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   --gutter: max(5vw, 20px);
+  --maxw: 960px;
   color-scheme: dark;
 }
 
@@ -37,7 +38,7 @@ button { font: inherit; color: inherit; }
   z-index: 1;
   padding: clamp(72px, 10vw, 128px) var(--gutter);
 }
-.container { max-width: 1120px; margin: 0 auto; }
+.container { max-width: var(--maxw); margin: 0 auto; }
 
 .section h2 {
   font-weight: 500;
@@ -103,7 +104,7 @@ kbd {
   content: attr(data-path);
   position: absolute;
   top: 0;
-  left: max(calc(var(--gutter) - 10px), calc((100% - 1120px) / 2 - 10px));
+  left: max(calc(var(--gutter) - 10px), calc((100% - var(--maxw)) / 2 - 10px));
   transform: translateY(-50%);
   padding: 0 10px;
   background: var(--bg);

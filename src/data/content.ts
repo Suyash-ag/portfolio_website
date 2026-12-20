@@ -22,6 +22,7 @@ export type Project = {
   arch: string;
   repo: string;
   featured?: boolean;
+  wide?: boolean;
 };
 
 export const profile = {
@@ -41,7 +42,7 @@ export const contact = {
   links: [
     { label: 'GitHub', href: 'https://github.com/Suyash-ag' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/suyash-agarwal-9b08b924b' },
-    { label: 'Codolio', href: 'https://codolio.com/profile/suyashagarwal' },
+    { label: 'Codolio', href: 'https://codolio.com/profile/suyash_ag' },
   ] satisfies Link[],
 };
 
@@ -62,13 +63,15 @@ export const history: GraphRow[] = [
     when: '2026-01 → HEAD',
     where: 'On-site',
     points: [
-      'Integrated an ML reranker into the global-search pipeline behind a Redis-driven feature flag, and shipped grouped global and quick search across assets and modules.',
-      'Led a reliability push that cut frontend error rates across 4 product lines, root-causing 500+ production errors in Datadog and Grafana, from a 30s search timeout to malformed OpenSearch queries.',
-      'Re-architected the search DocStore service in Go to resolve its database primary over gRPC with multi-tier fallback, hot-swapping the DB client on failover with no pod restart.',
+      'Cut global-search tail latency: module search p99 11.08s → 3.43s (−69%), end-to-end p99 10.94s → 5.17s (−53%), by running per-result calls in parallel with timeouts, skipping embeddings when NER finds an entity, and batching lookups.',
+      'Shipped grouped (de-duplicated) global search from proto to UI, with a new gRPC RPC and 5 grouping buckets, and integrated an ML reranker behind a Redis-driven feature flag.',
+      'Owned an automated user-replacement feature end to end for an enterprise automotive customer: wrote the TRD, caught 3 spec errors, redesigned it as one atomic transaction, and shipped ~60 MRs across 7 Go/Java/React repos (live Oct 2026).',
+      '9 on-call shifts (113 incidents, 30+ RCAs): traced a SQL-store OOM hitting 11 services to a missing GOMEMLIMIT (CPU 12.2 → 4.5 cores), and guarded ~40 open GraphQL fields across 3 services with a Claude Code skill other teams adopted.',
     ],
   },
   'merge',
-  { lane: 1, ref: 'side-projects', title: 'PeerVault', org: 'P2P file storage in Go', when: '2026', anchor: 'peervault' },
+  { lane: 1, ref: 'side-projects', title: 'Agent harness', org: 'Run, trace and evaluate LLM agents', when: '2026', anchor: 'agent-harness' },
+  { lane: 1, title: 'PeerVault', org: 'P2P file storage in Go', when: '2026', anchor: 'peervault' },
   { lane: 1, title: 'Pursuit', org: 'AI career intelligence platform', when: '2026', anchor: 'pursuit' },
   'fork',
   {
@@ -98,6 +101,20 @@ export const history: GraphRow[] = [
 ];
 
 export const projects: Project[] = [
+  {
+    id: 'agent-harness',
+    name: 'Agent harness',
+    featured: true,
+    wide: true,
+    summary: 'Run, trace and evaluate LLM agents, and see exactly which turn failed and why. Runs locally on Ollama and Postgres.',
+    points: [
+      'Every model reply and tool call is committed to Postgres before the next step, so a killed run resumes where it stopped; dangerous tool calls pause for human approval.',
+      'Eval and benchmark runs on a Postgres job queue with parallel workers. Each failed case is labelled by cause and the turn that caused it; 4 agent configs compared on 24 cases (best 79%), with replay tests that need no model.',
+    ],
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'LangGraph', 'Ollama', 'React', 'Docker'],
+    arch: 'CLI / UI → API → Postgres queue → Workers → Agent loop ⇄ Ollama',
+    repo: 'https://github.com/Suyash-ag/agent-harness',
+  },
   {
     id: 'pursuit',
     name: 'Pursuit',
@@ -152,10 +169,10 @@ export const projects: Project[] = [
 
 export const skills: [string, string[]][] = [
   ['Languages', ['Go', 'TypeScript', 'JavaScript', 'C++', 'Python', 'SQL']],
-  ['Backend', ['gRPC', 'Protobuf', 'Node.js', 'Express', 'REST', 'Server-Sent Events', 'WebSockets', 'Microservices']],
+  ['Backend', ['gRPC', 'Protobuf', 'Node.js', 'Express', 'FastAPI', 'REST', 'Server-Sent Events', 'WebSockets', 'Microservices']],
   ['Data & search', ['PostgreSQL', 'pgvector', 'MySQL', 'MongoDB', 'Mongoose', 'Prisma', 'Redis', 'OpenSearch']],
   ['Queues & messaging', ['BullMQ', 'Redis pub/sub', 'Kafka']],
-  ['AI & LLM', ['LLM APIs (Gemini)', 'Embeddings & vector search', 'Rerankers', 'Prompt evals']],
+  ['AI & LLM', ['LLM APIs (Gemini)', 'LangGraph', 'Ollama', 'Agent evals', 'Embeddings & vector search', 'Rerankers', 'Prompt evals']],
   ['Infra', ['Docker', 'Docker Compose', 'Kubernetes', 'GitHub Actions', 'CI/CD', 'NGINX']],
   ['Observability', ['Datadog', 'Grafana']],
   ['Frontend', ['React', 'Vite', 'TanStack Query', 'Zustand', 'TailwindCSS', 'HTML']],
